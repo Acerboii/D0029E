@@ -201,7 +201,7 @@ def task3():
 # TASK 4 – MD5 COLLISION ATTACK ON PYTHON BYTECODE
 # ------------------------------
 
-def task4():
+def task4(d,n):
     print("task 4.3")
 
     # Helper to find runs of bytes (needle) in file
@@ -323,6 +323,18 @@ def task4():
 
     if md_b == md_m:
         print("[+] Success: MD5s are identical.")
+
+    md_b_bytes = bytes.fromhex(md_b)
+    md_m_bytes = bytes.fromhex(md_m)
+
+    # Sign hash using RSA private key
+    m_int1 = int.from_bytes(md_b_bytes, "big")
+    m_int2 = int.from_bytes(md_m_bytes, "big")
+    
+    s1 = pow(m_int1, d, n)
+    s2 = pow(m_int2, d, n)
+    
+    print("Signatures are identical:", s1==s2)
     
 
 # ------------------------------
@@ -336,7 +348,7 @@ def main():
     s = sign_md5_hash(M, d, n)
     b = verify_md5_hash(M, s, e, n)
     task3()
-    task4()
+    task4(d,n)
 
 # Run full workflow
 main()
